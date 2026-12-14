@@ -1,0 +1,46 @@
+package com.misterpemodder.shulkerboxtooltip.impl.config.gui;
+
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.WidgetSprites;
+import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+
+import java.util.function.IntSupplier;
+
+@Environment(EnvType.CLIENT)
+public class ColorWidget extends AbstractWidget {
+  private static final WidgetSprites SPRITES = new WidgetSprites(
+      Identifier.withDefaultNamespace("widget/text_field"),
+      Identifier.withDefaultNamespace("widget/text_field_highlighted"));
+
+  private final AbstractWidget neighbor;
+  private final IntSupplier colorSupplier;
+
+  public ColorWidget(Component label, AbstractWidget neighbor, IntSupplier colorSupplier) {
+    super(0, 0, 18, 18, label);
+    this.neighbor = neighbor;
+    this.colorSupplier = colorSupplier;
+    this.active = false;
+  }
+
+  @Override
+  protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+    if (!this.visible)
+      return;
+    Identifier Identifier = SPRITES.get(this.isActive(), this.neighbor.isFocused());
+    guiGraphics.blitSprite(GuiPipeline.TEXTURED, Identifier, this.getX(), this.getY(), this.getWidth(),
+        this.getHeight());
+    guiGraphics.fill(this.getX() + 1, this.getY() + 1, this.getX() + this.getWidth() - 1,
+        this.getY() + this.getHeight() - 1, 0xFF000000 | this.colorSupplier.getAsInt());
+  }
+
+  @Override
+  protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
+    // nothing to narrate
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "package": "com.misterpemodder.shulkerboxtooltip.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "client": [
+    "client.AbstractWidgetTooltipAccessor",
+    "client.BundleMouseActionsMixin",
+    "client.GuiGraphicsExtractorAccessor",
+    "client.ItemContainerContentsMixin",
+    "client.ItemStackMixin",
+    "client.KeyboardHandlerMixin",
+    "client.ScreenMixin",
+    "client.SlotWidgetMixin"
+  ],
+  "mixins": [
+    "LecternBlockEntityAccessor",
+    "PlayerEnderChestContainerHookMixin",
+    "PlayerEnderChestContainerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

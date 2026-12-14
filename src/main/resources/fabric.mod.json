@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "shulkerpeekplus",
+  "version": "${version}",
+  "name": "ShulkerPeek+",
+  "icon": "assets/shulkerpeekplus/icon.png",
+  "description": "Interactive inventory & container preview grid for Shulker Boxes, Bundles, and Ender Chests with 24+ power utilities.",
+  "license": "MIT",
+  "authors": [
+    "ShulkerPeek+ Contributors"
+  ],
+  "contributors": [
+    "MisterPeModder (ShulkerBoxTooltip base)"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/shulkerpeekplus",
+    "sources": "https://github.com/MisterPeModder/ShulkerBoxTooltip"
+  },
+  "environment": "*",
+  "mixins": [
+    "shulkerboxtooltip-common.mixins.json",
+    "shulkerboxtooltip-fabric.mixins.json"
+  ],
+  "depends": {
+    "fabric-api": "*",
+    "fabricloader": "*",
+    "minecraft": ">=26.1 <=26.4.99"
+  },
+  "entrypoints": {
+    "main": [
+      "com.misterpemodder.shulkerboxtooltip.fabric.ShulkerBoxTooltipImpl"
+    ],
+    "client": [
+      "com.misterpemodder.shulkerboxtooltip.fabric.ShulkerBoxTooltipClientImpl",
+      "com.shulkerpeekplus.ShulkerPeekPlusClient"
+    ],
+    "shulkerboxtooltip": [
+      "com.misterpemodder.shulkerboxtooltip.fabric.ShulkerBoxTooltipImpl"
+    ],
+    "modmenu": [
+      "com.misterpemodder.shulkerboxtooltip.impl.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
